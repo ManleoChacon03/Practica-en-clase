@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  
+// ejercicio6_temperatura
+
+// c) Función para convertir de Fahrenheit a Celsius y mostrar
+function mostrarCelsius(fahrenheit) {
+    const celsius = (fahrenheit - 32) * 5 / 9;
+    alert(`${fahrenheit}°F equivalen a ${celsius.toFixed(2)}°C.`);
+}
+
+// b) Función para analizar la temperatura en Fahrenheit
+function analizarTemperaturaF(fahrenheit) {
+    let mensaje;
+    if (fahrenheit >= 14 && fahrenheit < 32) {
+        mensaje = "Temperatura baja";
+    } else if (fahrenheit >= 32 && fahrenheit < 68) {
+        mensaje = "Temperatura adecuada";
+    } else if (fahrenheit >= 68 && fahrenheit < 96) {
+        mensaje = "Temperatura alta";
+    } else {
+        mensaje = "Temperatura desconocida";
+    }
+    alert(mensaje);
+}
+
+// a) Programa principal
+function iniciarConversion() {
+    const celsiusInicial = parseFloat(prompt("Introduce una temperatura en grados Celsius (°C):"));
+    const fahrenheitResultado = (celsiusInicial * 9/5) + 32;
+    alert(`${celsiusInicial}°C son ${fahrenheitResultado.toFixed(2)}°F.`);
+    analizarTemperaturaF(fahrenheitResultado);
+    mostrarCelsius(fahrenheitResultado);
+}
+
+// Ejecutar el programa
+iniciarConversion();
+    
+    </script>
+</body>
+</html>

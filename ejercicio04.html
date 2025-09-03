@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  
+// ejercicio4_adivinaNumero
+
+const numeroSecreto = Math.floor(Math.random() * 100) + 1;
+const intentosMaximos = 10;
+let intentosRestantes = intentosMaximos;
+let adivinado = false;
+
+alert("¡Adivina el número!\nHe pensado un número entre 1 y 100. Tienes 10 intentos.");
+
+while (intentosRestantes > 0) {
+    let intentoUsuario = parseInt(prompt(`Intento ${intentosMaximos - intentosRestantes + 1}/${intentosMaximos}\nIntroduce tu número:`));
+
+    if (intentoUsuario === numeroSecreto) {
+        alert(`¡Felicidades! ¡Has adivinado el número ${numeroSecreto}!`);
+        adivinado = true;
+        break; 
+    } else if (intentoUsuario > numeroSecreto) {
+        alert("El número secreto es MENOR.");
+    } else if (intentoUsuario < numeroSecreto) {
+        alert("El número secreto es MAYOR.");
+    }
+
+    intentosRestantes--;
+}
+
+if (!adivinado) {
+    alert(`¡Se acabaron los intentos! El número secreto era ${numeroSecreto}.`);
+}
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  
+// ejercicio2_dados.js
+
+let dinero = 50;
+
+alert("¡Bienvenido al juego de dados!\nEmpiezas con 50€.\nEl juego termina si llegas a 0€ o a 200€.");
+
+while (dinero > 0 && dinero < 200) {
+    let apuestaNumero = parseInt(prompt(`Tienes ${dinero}€.\n¿A qué número apuestas (del 1 al 6)?`));
+    let apuestaCantidad = parseInt(prompt(`¿Cuántos euros quieres apostar?`));
+
+    if (apuestaCantidad > dinero) {
+        alert("No puedes apostar más dinero del que tienes.");
+        continue; 
+    }
+    if (apuestaNumero < 1 || apuestaNumero > 6) {
+        alert("Por favor, apuesta a un número válido del 1 al 6.");
+        continue;
+    }
+
+    const dado = Math.floor(Math.random() * 6) + 1;
+    alert(`El dado ha caído en el número: ${dado}`);
+
+    if (apuestaNumero === dado) {
+        dinero += apuestaCantidad * 2; 
+        alert(`¡Felicidades! Has acertado. Ganaste ${apuestaCantidad * 2}€.\nAhora tienes ${dinero}€.`);
+    } else {
+        dinero -= apuestaCantidad; 
+        alert(`Lo siento, no has acertado. Perdiste ${apuestaCantidad}€.\nAhora tienes ${dinero}€.`);
+    }
+}
+
+if (dinero >= 200) {
+    alert(`¡HAS GANADO! Alcanzaste los ${dinero}€. ¡Felicidades!`);
+} else {
+    alert("GAME OVER. Te has quedado sin dinero.");
+}
+
+    
+    </script>
+</body>
+</html>

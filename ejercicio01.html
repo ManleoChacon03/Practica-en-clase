@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+// ejercicio1_notaMedia
+  
+const nota1 = parseFloat(prompt("Introduce la primera nota:"));
+const nota2 = parseFloat(prompt("Introduce la segunda nota:"));
+const nota3 = parseFloat(prompt("Introduce la tercera nota:"));
+
+const media = (nota1 + nota2 + nota3) / 3;
+
+let resultado = `Tu nota media es: ${media.toFixed(2)}\nCalificación: `;
+
+if (media < 5) {
+    resultado += "Suspendido";
+} else if (media >= 5 && media <= 6) {
+    resultado += "Aprobado (Bien)";
+} else if (media > 6 && media <= 8) {
+    resultado += "Aprobado";
+} else if (media > 8) {
+    resultado += "Excelente";
+} else {
+    resultado = "Has introducido valores no válidos."
+}
+
+alert(resultado);
+    
+    </script>
+</body>
+</html>
